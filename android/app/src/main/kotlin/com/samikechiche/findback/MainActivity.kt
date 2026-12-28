@@ -1,4 +1,4 @@
-package com.yourname.findback
+package com.samikechiche.findback
 
 import io.flutter.embedding.android.FlutterActivity
 
