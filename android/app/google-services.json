@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "189803965675",
+    "project_id": "findback-81e8f",
+    "storage_bucket": "findback-81e8f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:189803965675:android:bb91a0217548adf23ce2ae",
+        "android_client_info": {
+          "package_name": "com.samikechiche.findback"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDlongnCVdGxCZufV5MJy6XxU0ZP4-ANpw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
