@@ -70,8 +70,13 @@ lost items and found items clear.
 ## Architecture and Code Quality
 
 - Keep the code modular and maintainable.
-- Separate UI, models, repositories and services.
+- Use the approved layer-first structure: models, repositories,
+  providers, screens and widgets (see docs/architecture.md).
 - Keep Firebase access out of UI widgets.
+- All Firebase Authentication and Firestore access belongs inside
+  repository implementations.
+- Do not introduce a separate services layer without explicit
+  approval; repositories are the only data-access layer.
 - Use repository abstractions for database operations.
 - Avoid putting application logic inside build methods.
 - Use descriptive names and consistent Dart conventions.
