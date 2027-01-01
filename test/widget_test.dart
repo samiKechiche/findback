@@ -71,7 +71,7 @@ class _TestListingRepository implements ListingRepository {
       throw UnimplementedError('Test');
 
   @override
-  Future<void> createListing({
+  Future<String> createListing({
     required ListingType type,
     required String title,
     required ItemCategory category,

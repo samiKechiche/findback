@@ -75,7 +75,7 @@ class ListingsProvider extends ChangeNotifier {
   }
 
   // Placeholder methods - to be implemented in Day 4
-  Future<void> createListing({
+  Future<String> createListing({
     required ListingType type,
     required String title,
     required ItemCategory category,
@@ -84,6 +84,7 @@ class ListingsProvider extends ChangeNotifier {
     required DateTime eventDate,
   }) async {
     // TODO: Implement in Day 4
+    throw UnimplementedError('Day 4');
   }
 
   Future<void> markRecovered(String listingId) async {

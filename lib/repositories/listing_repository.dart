@@ -14,7 +14,8 @@ abstract class ListingRepository {
   Future<Listing?> getListing(String id);
 
   /// Create a new listing (lost or found).
-  Future<void> createListing({
+  /// Returns the generated Firestore document ID.
+  Future<String> createListing({
     required ListingType type,
     required String title,
     required ItemCategory category,

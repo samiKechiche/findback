@@ -4,47 +4,13 @@ import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
 import 'app.dart';
-import 'models/listing.dart';
-import 'models/listing_type.dart';
-import 'models/item_category.dart';
 import 'models/claim.dart';
 import 'repositories/firebase_auth_repository.dart';
-import 'repositories/listing_repository.dart';
+import 'repositories/firestore_listing_repository.dart';
 import 'repositories/claim_repository.dart';
 import 'providers/auth_provider.dart';
 import 'providers/listings_provider.dart';
 import 'providers/claims_provider.dart';
-
-/// Placeholder ListingRepository for Day 1 (Day 4 will implement).
-class _PlaceholderListingRepository implements ListingRepository {
-  @override
-  Stream<List<Listing>> watchOpenListings() => Stream.value([]);
-
-  @override
-  Stream<List<Listing>> watchListingsOf(String ownerId) => Stream.value([]);
-
-  @override
-  Future<Listing?> getListing(String id) async =>
-      throw UnimplementedError('Day 4');
-
-  @override
-  Future<void> createListing({
-    required ListingType type,
-    required String title,
-    required ItemCategory category,
-    required String description,
-    required String location,
-    required DateTime eventDate,
-  }) async => throw UnimplementedError('Day 4');
-
-  @override
-  Future<void> markRecovered(String listingId) async =>
-      throw UnimplementedError('Day 4');
-
-  @override
-  Future<void> closeListing(String listingId) async =>
-      throw UnimplementedError('Day 4');
-}
 
 /// Placeholder ClaimRepository for Day 1 (Day 6-7 will implement).
 class _PlaceholderClaimRepository implements ClaimRepository {
@@ -92,7 +58,7 @@ class FindBackApp extends StatelessWidget {
           create: (_) => AuthProvider(FirebaseAuthRepository()),
         ),
         ChangeNotifierProvider(
-          create: (_) => ListingsProvider(_PlaceholderListingRepository()),
+          create: (_) => ListingsProvider(FirestoreListingRepository()),
         ),
         ChangeNotifierProvider(
           create: (_) => ClaimsProvider(_PlaceholderClaimRepository()),
