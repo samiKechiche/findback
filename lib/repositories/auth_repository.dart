@@ -8,7 +8,8 @@ abstract class AuthRepository {
   Stream<AuthSession?> watchAuthState();
 
   /// Register a new user with email and password, and create their profile document.
-  Future<void> register({
+  /// Returns the [AuthSession] of the newly created user (uid, email).
+  Future<AuthSession> register({
     required String displayName,
     required String email,
     required String password,
@@ -32,9 +33,9 @@ abstract class AuthRepository {
 
   /// Create a missing profile document for an already-authenticated user.
   /// Used for registration recovery when the profile write failed after Auth user creation.
-  Future<void> createProfileForExistingUser({
-    required String uid,
-    required String email,
+  /// The repository should determine the current user's UID and email internally.
+  /// Returns the [AuthSession] of the current user after profile creation.
+  Future<AuthSession> createProfileForExistingUser({
     required String displayName,
     String? phone,
   });

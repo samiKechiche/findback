@@ -8,6 +8,7 @@ import 'screens/register_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/create_listing_screen.dart';
 import 'screens/claims_screen.dart';
+import 'screens/complete_profile_screen.dart';
 
 /// Root application widget with Material 3 theme and authentication gate.
 class App extends StatelessWidget {
@@ -101,7 +102,7 @@ class AuthGate extends StatelessWidget {
             return const LoginScreen();
           case AuthPhase.profileRequired:
             // Orphaned account: authenticated but no profile document
-            return const _CompleteProfileScreen();
+            return const CompleteProfileScreen();
           case AuthPhase.authenticated:
             return const HomeScreen();
         }
@@ -110,47 +111,5 @@ class AuthGate extends StatelessWidget {
   }
 }
 
-/// Placeholder for the Complete Profile recovery screen (Day 3).
-class _CompleteProfileScreen extends StatelessWidget {
-  const _CompleteProfileScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Complete Profile')),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.person_add, size: 64),
-              const SizedBox(height: 16),
-              Text(
-                'Welcome!',
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Your account was created but the profile is missing. '
-                'Please complete your profile to continue.',
-                style: Theme.of(context).textTheme.bodyLarge,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: () {
-                  // TODO: Implement in Day 3
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Coming in Day 3')),
-                  );
-                },
-                child: const Text('Complete Profile'),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+// The CompleteProfileScreen is now in its own file: screens/complete_profile_screen.dart
+// This placeholder has been removed.

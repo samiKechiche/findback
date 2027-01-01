@@ -41,7 +41,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
         password: _passwordController.text,
       );
       if (mounted) {
-        // Navigation handled by auth gate in app.dart
+        // Registration succeeded - pop the registration screen
+        // AuthGate will automatically show HomeScreen when phase becomes authenticated
+        Navigator.of(context).pop();
       }
     } catch (e) {
       if (mounted) {
@@ -184,7 +186,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   children: [
                     const Text('Already have an account? '),
                     TextButton(
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: _isLoading
+                          ? null
+                          : () => Navigator.pop(context),
                       child: const Text('Login'),
                     ),
                   ],

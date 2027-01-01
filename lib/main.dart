@@ -4,67 +4,18 @@ import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
 import 'app.dart';
-import 'models/auth_session.dart';
-import 'models/user_profile.dart';
 import 'models/listing.dart';
 import 'models/listing_type.dart';
 import 'models/item_category.dart';
 import 'models/claim.dart';
-import 'repositories/auth_repository.dart';
+import 'repositories/firebase_auth_repository.dart';
 import 'repositories/listing_repository.dart';
 import 'repositories/claim_repository.dart';
 import 'providers/auth_provider.dart';
 import 'providers/listings_provider.dart';
 import 'providers/claims_provider.dart';
 
-// Firebase Auth and Firestore implementations will be added in Day 3-4
-// For Day 1, we use placeholder implementations that throw UnimplementedError
-
-/// Placeholder AuthRepository for Day 1.
-class _PlaceholderAuthRepository implements AuthRepository {
-  @override
-  Stream<AuthSession?> watchAuthState() => Stream.value(null);
-
-  @override
-  Future<void> register({
-    required String displayName,
-    required String email,
-    required String password,
-  }) async => throw UnimplementedError('Day 3');
-
-  @override
-  Future<void> signIn({
-    required String email,
-    required String password,
-  }) async => throw UnimplementedError('Day 3');
-
-  @override
-  Future<void> sendPasswordReset(String email) async =>
-      throw UnimplementedError('Day 3');
-
-  @override
-  Future<void> signOut() async => throw UnimplementedError('Day 3');
-
-  @override
-  Future<UserProfile?> loadProfile(String uid) async =>
-      throw UnimplementedError('Day 3');
-
-  @override
-  Future<void> updateProfile({
-    required String displayName,
-    String? phone,
-  }) async => throw UnimplementedError('Day 3');
-
-  @override
-  Future<void> createProfileForExistingUser({
-    required String uid,
-    required String email,
-    required String displayName,
-    String? phone,
-  }) async => throw UnimplementedError('Day 3');
-}
-
-/// Placeholder ListingRepository for Day 1.
+/// Placeholder ListingRepository for Day 1 (Day 4 will implement).
 class _PlaceholderListingRepository implements ListingRepository {
   @override
   Stream<List<Listing>> watchOpenListings() => Stream.value([]);
@@ -95,7 +46,7 @@ class _PlaceholderListingRepository implements ListingRepository {
       throw UnimplementedError('Day 4');
 }
 
-/// Placeholder ClaimRepository for Day 1.
+/// Placeholder ClaimRepository for Day 1 (Day 6-7 will implement).
 class _PlaceholderClaimRepository implements ClaimRepository {
   @override
   Stream<List<Claim>> watchSubmittedBy(String claimantId) => Stream.value([]);
@@ -138,7 +89,7 @@ class FindBackApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(
-          create: (_) => AuthProvider(_PlaceholderAuthRepository()),
+          create: (_) => AuthProvider(FirebaseAuthRepository()),
         ),
         ChangeNotifierProvider(
           create: (_) => ListingsProvider(_PlaceholderListingRepository()),

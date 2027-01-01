@@ -5,5 +5,51 @@ service cloud.firestore {
     match /{document=**} {
       allow read, write: if false;
     }
+
+    function isSelf(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function hasValidPhone(data) {
+      let phone = data.get('phone', null);
+      return phone == null || (phone is string && phone.size() <= 30);
+    }
+
+    // users — strictly private, owner-only with exact schema allowlists
+    match /users/{uid} {
+      allow read: if isSelf(uid);
+
+      // Create: exact field set, validated types and constraints
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasAll(['displayName', 'email', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'phone', 'createdAt'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.displayName.size() <= 40
+        && hasValidPhone(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+
+      // Update: only displayName and phone mutable; email/createdAt immutable
+      allow update: if isSelf(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['displayName', 'phone'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.displayName.size() <= 40
+        && hasValidPhone(request.resource.data);
+    }
+
+    // listings — public to signed-in users, owner-managed status only
+    // (Full rules to be implemented in Day 8)
+    match /listings/{listingId} {
+      allow read, write: if false;
+    }
+
+    // claims — participants only; decisions by the listing owner only
+    // (Full rules to be implemented in Day 8)
+    match /claims/{claimId} {
+      allow read, write: if false;
+    }
   }
 }
